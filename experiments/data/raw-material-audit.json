@@ -1,0 +1,26 @@
+{
+  "K0025": {
+    "Batch Number": "10.06.2024",
+    "Description": "Longitudinal turning on NTX 1000",
+    "HV": 175.0,
+    "SampleMaterial": "20MnCr5",
+    "Tool": "DNMG150608",
+    "Unique Sample Id": "K0025"
+  },
+  "K0026": {
+    "Batch Number": "10.06.2024",
+    "Description": "Longitudinal turning on NTX 1000",
+    "HV": 102.0,
+    "SampleMaterial": "EN AW-6082",
+    "Tool": "DNMG150608",
+    "Unique Sample Id": "K0026"
+  },
+  "K0027": {
+    "Batch Number": "10.06.2024",
+    "Description": "Longitudinal turning on NTX 1000",
+    "HV": 300.0,
+    "SampleMaterial": "41Cr4",
+    "Tool": "DNMG150608",
+    "Unique Sample Id": "K0027"
+  }
+}

@@ -1,0 +1,47 @@
+Upstream data
+Denkena B, Bergmann B, Buhl H, Handrup M (2026).
+Multivariate time series dataset for predicting surface roughness and dimensional
+error in longitudinal turning. Leibniz University Hannover Research Data Repository.
+Dataset DOI: https://doi.org/10.25835/9xffqwnc
+Repository: https://data.uni-hannover.de/dataset/2b6899b5-3ff7-4a52-8f47-2dd785682312
+Raw data license: Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+License source: authoritative CKAN metadata saved in
+literature/dataset-repository-metadata.json, accessed 2026-11-12.
+
+Associated data article
+Denkena B, Bergmann B, Buhl H, Kowalke D, Handrup M (2026).
+Multivariate time series dataset for predicting surface roughness and dimensional
+error in longitudinal turning. Data in Brief 69, 113325.
+https://doi.org/10.1016/j.dib.2026.113325
+The article states CC BY 4.0. That does not replace the repository's CC BY 3.0
+license on the raw dataset.
+
+Changes and derived files
+The data/features.npz cache contains 14 statistics per recorded channel,
+pre-cut inputs, measured targets, cut IDs and recipe groups derived from the
+upstream Database.h5. data/cut-metadata.json transcribes HDF5 cut attributes.
+Reconstructed diameter-reset block assignments and model results are newly
+computed research outputs; reconstruction does not establish true lot identity.
+No upstream measurements were corrected, simulated, replaced or imputed.
+The source HDF5 and external paper PDFs are not redistributed in the archive.
+No endorsement by the upstream authors or their institution is implied.
+
+Independent second data source
+Harigovind H, Nair BB, Sakthivel NR (2025).
+A Sensor based turning dataset for data-driven surface roughness estimation.
+Mendeley Data version 3, https://doi.org/10.17632/ybyhxv4czd.3
+License Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Associated article: Sakthivel NR, Harigovind H, Nair BB (2026), Scientific Data
+13, 742, https://doi.org/10.1038/s41597-026-07061-1
+The public synchronized file inventory and upstream SHA256 values are retained
+in data/external-inventory.json. The derived external-features.npz contains one
+row per condition: three known settings, ten statistics per force/acceleration
+axis, and mean Ra/Rz over three metrology points. Acceleration was converted
+from g to m/s^2 with 9.80665. Moments were not used. No measurements were imputed.
+Source-supplied synchronized segments and small timestamp jitter were retained.
+The 81 raw CSV files are not redistributed in the project archive. A checked
+downloader provides direct access to the publicly licensed upstream records.
+No endorsement by these data authors or their institution is implied.
+

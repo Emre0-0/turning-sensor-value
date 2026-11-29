@@ -1,0 +1,61 @@
+INDEPENDENT DATASET PROCEDURE REPLICATION
+Written 2026-11-12 after the Hannover extension outcomes and before opening
+any target CSV or computing any prediction on the second dataset.
+
+Purpose
+Replicate the incremental acquisition question on an independently collected
+open turning dataset. This is NOT transfer of a Hannover-trained predictor,
+not validation of diameter-error or material-shift performance, and not a
+confirmatory removal of the exploratory research history.
+
+Source
+Mendeley DOI 10.17632/ybyhxv4czd.3, CC BY 4.0.
+Associated Scientific Data DOI 10.1038/s41597-026-07061-1.
+Public repository inventory: 27 synchronized accelerometer CSVs, 27 synchronized
+dynamometer CSVs and 27 roughness CSVs. Download only synchronized folders,
+verify the repository SHA256 and length of each file, preserve manifest.
+27 speed/feed/depth experiments on Inconel-625, not 81 independent samples.
+RPM 400/630/1000, feed .05/.10/.16 mm/rev, depth .2/.4/.6 mm from filenames.
+Three metrology locations in a roughness file are averaged within experiment.
+Ra and Rz are BOTH reported. Rq is not a Hannover endpoint and is not selected
+after seeing predictive results. No diameter or NC data is invented.
+
+Preprocessing
+Read synchronized signals using supplied headers and documented sampling.
+Keep only three force axes and three acceleration axes; moments are excluded
+before viewing outcomes because no corresponding moment sensor is present in
+the Hannover external acquisition group. Document units and header mapping.
+Extract the SAME first ten time-domain statistics used in Hannover (no spectral
+features, avoiding differing Nyquist ranges). No outcome-based segmentation,
+label-aware windowing, artificial replication or full-data target selection.
+The source's synchronized segment is accepted as given and that dependency is
+disclosed. Each experiment contributes one feature row and one averaged label.
+
+Available controls
+The baseline uses supplied spindle RPM, feed and depth of cut. All material
+and insert categories are constant. Do not impute unavailable cut-specific
+geometry, invent material diversity or equate RPM with Hannover cutting speed.
+Models are independently fitted on each data source, not pooled or transferred.
+Representation/control differences from the Hannover primary benchmark are
+explicit; this is a sensitivity/transportability check of the PROCEDURE.
+
+Evaluation and selection
+5 outer recipe folds, repeated seeds42/123/2026; all27 recipes are unique.
+3 inner recipe folds. Fixed ExtraTrees200,min_leaf2,max_features1, same seed
+conventions as the main extension. Four fixed candidates: settings, force,
+acceleration, both. Same minimum-inner-MAE and one-SE parsimony heuristics;
+complexity0/1/1/2 external modalities, 0/3/3/6 signal axes. No hyperparameter
+search or new candidates after observing results. Allow inner training n>=12
+in this explicitly tiny single-material sensitivity, documenting all sizes.
+Do not apply the main study's three-material feasibility gate to this dataset.
+All experiments get one test prediction per repeat. Report MAE/RMSE/R2,
+per-seed error, choices and paired bootstrap over27 experiment IDs (5000draws).
+The small sample and lack of physical batch IDs limit generalization; no
+new-material/new-batch confidence or industrial tolerance certification.
+
+Stop rule
+Keep the outcome whatever its direction. If header-to-physics or target mapping
+cannot be validated, fail rather than guess. No finding is used to alter the
+locked Hannover models. Record any format-only parser corrections and their
+reason. This addition is a preplanned second-data sensitivity after the first
+data results, not a fresh preregistered global study.

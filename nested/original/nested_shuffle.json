@@ -1,0 +1,365 @@
+{
+ "Ra": {
+  "settings_MAE": 0.07525107625431524,
+  "sensor_MAE": 0.07229758166023459,
+  "optional_MAE": 0.07229758166023459,
+  "gain": 0.00295349459408064,
+  "rel_gain_pct": 3.924853624816128,
+  "CI95": [
+   -0.0006256952003848515,
+   0.006601496419256151
+  ],
+  "CI9833": [
+   -0.0014059204328388307,
+   0.007573101016271212
+  ],
+  "optional_gain": 0.00295349459408064,
+  "optional_CI95": [
+   -0.0005905549320199026,
+   0.00663610668872
+  ],
+  "optional_CI9833": [
+   -0.001393815847656354,
+   0.007506572448729136
+  ],
+  "optional_folds_with_sensing": 25,
+  "folds": 25,
+  "seed_gain": [
+   0.005167921119235274,
+   -0.0003161106600256087,
+   0.008305573443861583,
+   0.0011700715980893525,
+   0.00044001746924259466
+  ],
+  "choices": {
+   "settings_choice": [
+    [
+     "residual/ExtraTrees/settings",
+     18
+    ],
+    [
+     "residual/SVR/settings",
+     7
+    ]
+   ],
+   "sensor_choice": [
+    [
+     "residual/ExtraTrees/external",
+     10
+    ],
+    [
+     "residual/ExtraTrees/spindle_external",
+     7
+    ],
+    [
+     "residual/SVR/external",
+     3
+    ],
+    [
+     "residual/ExtraTrees/nc",
+     1
+    ],
+    [
+     "residual/SVR/spindle_external",
+     1
+    ],
+    [
+     "residual/ExtraTrees/nc_external",
+     1
+    ],
+    [
+     "residual/ExtraTrees/spindle",
+     1
+    ],
+    [
+     "residual/SVR/spindle",
+     1
+    ]
+   ],
+   "optional_choice": [
+    [
+     "residual/ExtraTrees/external",
+     10
+    ],
+    [
+     "residual/ExtraTrees/spindle_external",
+     7
+    ],
+    [
+     "residual/SVR/external",
+     3
+    ],
+    [
+     "residual/ExtraTrees/nc",
+     1
+    ],
+    [
+     "residual/SVR/spindle_external",
+     1
+    ],
+    [
+     "residual/ExtraTrees/nc_external",
+     1
+    ],
+    [
+     "residual/ExtraTrees/spindle",
+     1
+    ],
+    [
+     "residual/SVR/spindle",
+     1
+    ]
+   ]
+  }
+ },
+ "Rz": {
+  "settings_MAE": 0.3884015690033314,
+  "sensor_MAE": 0.375592720691526,
+  "optional_MAE": 0.374105585063345,
+  "gain": 0.01280884831180542,
+  "rel_gain_pct": 3.2978363976937373,
+  "CI95": [
+   -0.010064813359009276,
+   0.034386467141578815
+  ],
+  "CI9833": [
+   -0.016091721958766868,
+   0.039469413191621616
+  ],
+  "optional_gain": 0.0142959839399864,
+  "optional_CI95": [
+   -0.007067854933998041,
+   0.03546308281316257
+  ],
+  "optional_CI9833": [
+   -0.012725948138852871,
+   0.0402572387457901
+  ],
+  "optional_folds_with_sensing": 24,
+  "folds": 25,
+  "seed_gain": [
+   0.01341713554690791,
+   0.011826445083824133,
+   0.013857239279159,
+   0.01639022542672967,
+   0.00855319622240634
+  ],
+  "choices": {
+   "settings_choice": [
+    [
+     "original/ExtraTrees/settings",
+     14
+    ],
+    [
+     "physics/ExtraTrees/settings",
+     9
+    ],
+    [
+     "original/HGB/settings",
+     2
+    ]
+   ],
+   "sensor_choice": [
+    [
+     "physics/ExtraTrees/spindle_external",
+     7
+    ],
+    [
+     "physics/ExtraTrees/spindle",
+     5
+    ],
+    [
+     "original/ExtraTrees/spindle",
+     5
+    ],
+    [
+     "original/ExtraTrees/spindle_external",
+     4
+    ],
+    [
+     "original/HGB/spindle",
+     1
+    ],
+    [
+     "original/ExtraTrees/nc",
+     1
+    ],
+    [
+     "original/ExtraTrees/nc_external",
+     1
+    ],
+    [
+     "physics/ExtraTrees/nc",
+     1
+    ]
+   ],
+   "optional_choice": [
+    [
+     "physics/ExtraTrees/spindle_external",
+     7
+    ],
+    [
+     "physics/ExtraTrees/spindle",
+     5
+    ],
+    [
+     "original/ExtraTrees/spindle",
+     4
+    ],
+    [
+     "original/ExtraTrees/spindle_external",
+     4
+    ],
+    [
+     "original/HGB/spindle",
+     1
+    ],
+    [
+     "original/ExtraTrees/nc",
+     1
+    ],
+    [
+     "original/ExtraTrees/settings",
+     1
+    ],
+    [
+     "original/ExtraTrees/nc_external",
+     1
+    ],
+    [
+     "physics/ExtraTrees/nc",
+     1
+    ]
+   ]
+  }
+ },
+ "d_error": {
+  "settings_MAE": 1.8553648945293435,
+  "sensor_MAE": 2.0407707103300052,
+  "optional_MAE": 1.9065555919799335,
+  "gain": -0.1854058158006618,
+  "rel_gain_pct": -9.992956983682408,
+  "CI95": [
+   -0.28277096772512894,
+   -0.09520004612158404
+  ],
+  "CI9833": [
+   -0.30579302492452964,
+   -0.07798733827237311
+  ],
+  "optional_gain": -0.051190697450590315,
+  "optional_CI95": [
+   -0.09225981307490012,
+   -0.013149328806845243
+  ],
+  "optional_CI9833": [
+   -0.09938184815650092,
+   -0.005095914772518824
+  ],
+  "optional_folds_with_sensing": 8,
+  "folds": 25,
+  "seed_gain": [
+   -0.2071843379382813,
+   -0.1535363179573146,
+   -0.25795830721557894,
+   -0.06368817673570865,
+   -0.24466193915642548
+  ],
+  "choices": {
+   "settings_choice": [
+    [
+     "original/SVR/settings",
+     14
+    ],
+    [
+     "original/ExtraTrees/settings",
+     6
+    ],
+    [
+     "physics/ExtraTrees/settings",
+     4
+    ],
+    [
+     "original/HGB/settings",
+     1
+    ]
+   ],
+   "sensor_choice": [
+    [
+     "original/ExtraTrees/spindle",
+     8
+    ],
+    [
+     "physics/ExtraTrees/spindle",
+     3
+    ],
+    [
+     "physics/Ridge/nc_external",
+     3
+    ],
+    [
+     "physics/Ridge/external",
+     3
+    ],
+    [
+     "original/ExtraTrees/spindle_external",
+     2
+    ],
+    [
+     "original/SVR/spindle",
+     2
+    ],
+    [
+     "original/ExtraTrees/external",
+     2
+    ],
+    [
+     "original/ExtraTrees/nc",
+     1
+    ],
+    [
+     "physics/ExtraTrees/spindle_external",
+     1
+    ]
+   ],
+   "optional_choice": [
+    [
+     "original/SVR/settings",
+     12
+    ],
+    [
+     "original/ExtraTrees/settings",
+     3
+    ],
+    [
+     "original/ExtraTrees/spindle",
+     2
+    ],
+    [
+     "physics/ExtraTrees/settings",
+     2
+    ],
+    [
+     "physics/Ridge/nc_external",
+     2
+    ],
+    [
+     "original/ExtraTrees/nc",
+     1
+    ],
+    [
+     "physics/ExtraTrees/spindle_external",
+     1
+    ],
+    [
+     "physics/Ridge/external",
+     1
+    ],
+    [
+     "original/ExtraTrees/external",
+     1
+    ]
+   ]
+  }
+ }
+}

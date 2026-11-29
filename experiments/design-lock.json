@@ -1,0 +1,22 @@
+{
+  "sha256": "71cd2e43b6407798246164c54910767ae598520f82230067e8d66b344aa700ea",
+  "jobs": 750,
+  "seeds": [
+    42,
+    123,
+    2026,
+    7,
+    99
+  ],
+  "variants": [
+    "mat_none",
+    "mat_onehot",
+    "mat_onehot_hv",
+    "omit_feed",
+    "omit_material",
+    "original_wide",
+    "physics",
+    "residual",
+    "sensor_only"
+  ]
+}

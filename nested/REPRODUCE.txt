@@ -1,0 +1,35 @@
+CNC turning: replay of manuscript Tables 3 and 4 (29 November 2026)
+
+Run commands from the extracted archive root. This supplement starts from the
+processed matrix (453 cuts, 149 cutting recipes). The companion full study
+package documents raw signal processing and the other manuscript experiments.
+The original/ folder is an unmodified copy of the supplied analysis files.
+
+Validation environment: Python 3.11.0, scikit-learn 1.9.1, NumPy 2.3.5,
+SciPy 1.17.1, matplotlib 3.10.8. Use new output directories for fresh fits.
+The training script skips any job whose output file already exists.
+
+python original/nested.py data new/shuffle --workers 2
+python original/nested.py data new/plain --workers 2 --inner plain
+python original/nested.py data new/off1000 --workers 2 --offset 1000
+python original/nested.py data new/off2000 --workers 2 --offset 2000
+
+python original/nested_summary.py data new/shuffle new/shuffle.json
+python original/nested_summary.py data new/plain new/plain.json
+python original/nested_summary.py data new/off1000 new/off1000.json
+python original/nested_summary.py data new/off2000 new/off2000.json
+
+To redraw Figures 3 and 4 create a directory called figures, then run:
+python original/make_figures.py new/shuffle.json data/review-summary.json figures
+
+replay/ contains 300 fresh outer-fold job files and four regenerated summaries.
+Each job records outer test row indices, all inner candidate scores, the three
+chosen candidates and their test predictions. Outer splits are in data/splits.json;
+the training script recreates inner splits from those rows and the stated seed.
+cut-predictions.csv has one row per partition, seed, cut and target. There are
+27,180 rows, each with the observed target and three predictions (micrometres).
+The three arms are settings-only, required sensors and optional sensors.
+Gain is settings MAE minus required-sensor MAE. Errors are averaged across seeds
+per cut before resampling recipes. verification.json compares the independent run
+with the original full-precision JSON reports for each partition and target.
+inner-splits.json records the row indices and recipe IDs on both sides of all 300 inner splits. The figures/ directory contains the two regenerated PDF figures.

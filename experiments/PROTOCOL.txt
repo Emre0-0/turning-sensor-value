@@ -1,0 +1,27 @@
+Exploratory follow-up requested by supervisor, 13 November 2026.
+Written before computing these new fits; earlier results already inspected.
+Preserve earlier outputs. Same 5 seeds and fixed 4 estimators, no tuning.
+Use unchanged recipe-grouped outer splits; exclude ap_low/ap_high throughout.
+Main/edge: retain original one-hot settings; add Ra_th=1000*f^2/(32*re)
+in micrometres to every tier. Additional Ra-only residual model learns
+y-Ra_th from the same augmented inputs, and adds Ra_th at prediction.
+Ra_th is not an Rz or diameter target offset. Standalone physics only for Ra.
+LOMO all/common72: compare numeric HV (already present in previous runs)
+against no material descriptor, one-hot only, and one-hot plus HV.
+HV=175/102/300 for K0025/K0026/K0027. No target material labels used in fit.
+Positive controls, main only: independently omit feed or all material
+descriptors. No Ra_th in these controls (it would reintroduce feed).
+Train sensor-only models to predict vc/f/ap under same grouped main splits.
+Repeat original 260-feature ExtraTrees main comparison for all 5 seeds.
+Use all compact stages for physics/LOMO; settings/NC/EXT/NC+EXT controls.
+Pair cuts and seeds, average absolute losses over seeds before 10000 recipe
+cluster resamples. Export per-cut predictions, all MAEs, R2, per-seed values,
+equal-recipe sensitivity, and paired confidence intervals.
+Reference: strongest observed admissible settings-only model per scope and
+target across original/physics/residual (or material encoding variants).
+This is a retrospective oracle reference, not a deployable selected model.
+Conditional CIs hold that reference identity fixed; do not imply correction
+for model selection or multiplicity. Also show strongest within each variant.
+No feature/model chosen from new test results; all planned outcomes retained.
+No d1,T_error,measured diameters,IDs,timestamps,quality values in input.
+No claim of independent material populations or cross-machine transfer.

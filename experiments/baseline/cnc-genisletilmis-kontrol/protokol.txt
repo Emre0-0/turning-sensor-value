@@ -1,0 +1,80 @@
+GENISLETILMIS KONTROL DENEYI 13 KASIM 2026
+Bu plan yeni deneylerin sonuclari hesaplanmadan once yazildi. Onceki veri ve
+analizler gorulmustur; bu takip kesifseldir ve yeni kor veri iddiasi yoktur.
+
+ISTEK VE SABIT KAPSAM
+Tum hedefler Ra,Rz,d_error. MAE,RMSE,R2 mikrometre ile; ayni modelin ayar
+temeline gore eslenik mutlak hata farki ve kosul-gruplu %95 bootstrap araligi.
+ExtraTrees,Ridge,HistGradientBoosting,SVR; 42,123,2026,7,99 tohumlari.
+Yeni hiperparametre veya test etiketine gore ozellik/model secimi yok.
+
+GIRDI KADEMELERI
+Bilinenler: vc,f,ap,d0_nominal,re ve uc malzeme one-hot (8sutun).
+Malzeme disarida testlerinde ilk5 + bilinen HV1 (6sutun); kategori yok.
+1 ayarlar: sadece bilinenler.
+2 mil: I4 RMS (onceki deneyle ayni).
+3 nc: tezgah ici 12 kanalin HEPSI, her birinden bir yorumlanabilir ozet:
+  I4,IX,IZ RMS; M4,MX ortalama; PosX,PosZ ortalama; VelX,VelZ ortalama;
+  eX,eZ RMS; n4 ortalama. Bu 12ozellik, 12kanalin tum istatistikleri degildir.
+4 dis: FX,FY,FZ ortalama ve aX,aY,aZ RMS (6ozellik).
+5 mil_dis: onceki yedi sensor ozelliginin aynisi (1+6).
+6 nc_dis: 12 NC + 6 dis ozellik (18ozellik).
+Toplam sutunlar ana/kenar/75testte8,9,20,14,15,26;
+malzeme testlerinde6,7,18,12,13,24. Uc one-hot ayni kategorinin kodlamasidir.
+d1,d0 (olculmus),d1_nominal,T_error,T_length,Ra,Rz,d_error,ID,tarih ve blok
+kimlikleri girdi DEGILDIR. d0_nominal onceden bilinen nominal geometridir.
+d1/T_error yalniz kaynak hedefin tanimi/denetimiyle iliskili; matrise konmaz.
+
+MODELLER
+ExtraTrees200,min_samples_leaf2,max_features1,n_jobs1.
+Ridge alpha10, egitimde StandardScaler ile X olceklenir.
+HGB max_iter180,max_leaf_nodes7,min_leaf10,lr.06,l2=1,early_stoppingFalse.
+SVR RBF C10,epsilon.05,gamma=scale; X ve y yalniz egitimde standartlanir.
+Rastgele model tohumlari seed+fold. Ridge/SVR sabit bolmede deterministiktir;
+tohum tekrarlarini yeni bagimsiz olcum gibi saymayiz.
+
+SENARYOLAR
+A main: 5 katli global (vc,f,ap) GroupKFold, her 5 tohumda. Tum453 kesim.
+  Ayni recipe butun malzemelerde ayni katta. Onceki3 tohum bolmeleri aynen.
+  Aluminyum alt grubu bu ayni tahminlerden K0026 icin ayrica raporlanir.
+B offgrid75: onceki yapisal 75 rastgele kosul test /378 egitim. Dosyada resmi
+  test etiketi yoktur; kaynak tasarimina uygun yeniden kurma. Bu aralik ici
+  yeni kosul testidir, dis kestirim degildir. 5seed ayni75 kesimi tekrarlar.
+C material_all: her hedef malzemeyi tamamen disarida birak; kalan2malzemede
+  egit. Ayni recipe malzemeler arasinda paylasilabilir.
+D material_common72: yalniz uc malzemede de gozlenen72globalrecipe,374kesim.
+  Her seferinde bir hedef malzeme test, diger2malzeme egitim; her72recipe
+  tum3malzemede var. Kaynak egitim kesim sayisi hedefe gore248 veya250dir.
+  Butun uygun kesimler kullanilir; tekrarlar farkli sayida oldugu icin kesim
+  sayisi tam eslesmis degildir. Cut-agirlikli ve esit-recipe MAE birlikte verilir.
+  Bu yeni-malzemede AYNI recipe testi, yeni recipe ile ortak dis test degildir.
+E edge: surekli/rastgele75kosulu disarida tut; geriye kalan378izgara kesiminde
+  her eksenin min ve max seviyesini ayri senaryolarda tamamen testte birak.
+  Test o eksende egitim araliginin kesin disinda kalmali. Altisinida raporla:
+  vc100,vc300,f.10,f.30,ap.25,ap1.50. Diger eksenler ayrica kisitlanmaz.
+  Test75,75,63,63,2,4kesim; son iki apkenari sadece birer recipe icerir.
+  Bu son ikisinde bootstrap guven araligi TANIMLANMAZ; yapay sifir genislikli
+  kesinlik sunulmaz. Diger kucuk recipe sayilari da kirilganlikla raporlanir.
+  Kenarlar test kesimlerini paylasabilir; altialti test birlestirilip yeni
+  bagimsiz kesimler gibi toplanmaz. Train/testrecipekesisimi tumkenarlarda0.
+
+ISTATISTIKLER
+Kazanc = MAE_ayarlar - MAE_sensor, um; pozitif daha iyi.
+Her kesimin5tohumdaki MUTLAK hatalarini once ortala, sonra farklari al.
+Her senaryoda fark icin10.000 defa globalrecipegruplarini yerine koyarak cek;
+bir recipeye ait tum kesimler ve iki model ayni bootstrap agirligini kullanir.
+Cut-agirlikli etki = resample edilen kesimlerin toplamhata farki/toplamkesim.
+Esit-recipe etki icin herrecipe ortalama farkina ayni agirligi ver.
+Yuzde2.5/97.5 kosullu araliklari raporla. Bireysel kesimleri veya tohumlari
+bagimsizmis gibi bootstrap etme. Tekrecipe ise aralikNA. Azrecipeuyarisi koy.
+Ikinci kontrol olarak sensorlu modelleri ExtraTrees_ayarlar ile de eslenik
+karsilastir; zayif bir kontrole gore kazanc daha guclu temeli asmak demek degil.
+Malzeme veya uretim partisi populasyonuna inferans yok, model yeniden egitilmez;
+coklu modeller/hedefler/senaryolar ve arastirma gecmisi nedeniyle kesifsel.
+
+DOGRULAMA VE TESLIM
+Tam ozellik whitelistini ve her girdi matrisinin kolonlarini kaydet. d1/T_error
+degistirilince girdi/tahmin degismedigini ve ilk3seed temel/eski7ozellik
+tahminlerinin onceki deneyle eslestigini denetle. Butun test kimlikleri,
+tum model/seed tahminleri, per-seed ve toplu tablolar, guven araliklari ve
+negatif sonuclar saklanir. En iyi test modelini sonradan secip sunmayiz.

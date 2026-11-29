@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "jobs": 750,
+  "fits": 14175,
+  "refits": 28,
+  "old_HV_refits": 12,
+  "recipe_split_disjoint": true,
+  "material_split_disjoint": true,
+  "forbidden_metadata_poisoning": true,
+  "physical_feature_independently_recomputed": true,
+  "no_depth_edges": true,
+  "materials": {
+    "K0025": {
+      "material": "20MnCr5",
+      "HV": 175
+    },
+    "K0026": {
+      "material": "EN AW-6082",
+      "HV": 102
+    },
+    "K0027": {
+      "material": "41Cr4",
+      "HV": 300
+    }
+  },
+  "method_hash": "71cd2e43b6407798246164c54910767ae598520f82230067e8d66b344aa700ea"
+}

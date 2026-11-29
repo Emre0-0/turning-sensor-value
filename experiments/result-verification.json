@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "metric_rows": 3085,
+  "contrast_rows": 9039,
+  "independent_interval_checks": 7,
+  "prediction_csv_rows": 2369555,
+  "gzip_crc_passed": true,
+  "no_depth_edge_results": true
+}
