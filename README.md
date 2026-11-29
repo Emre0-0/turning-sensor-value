@@ -42,3 +42,7 @@ python external_audit.py
 ```
 
 The first check verifies the job records, group separation and selected independent model refits. The second reconstructs metrics and contrasts from predictions and checks the [compressed cut-level export](experiments/kesim-bazli-tahminler.csv.gz). To compare the Hannover feature cache with the original measurements, run `python source_extraction/prepare_data.py --raw /path/to/Database.h5 --verify-cache`. The source data and their licences are identified above.
+
+## License
+
+The project code is available under the [MIT License](LICENSE). The Hannover and Inconel datasets retain their respective [data licences and attribution requirements](DATA_ATTRIBUTION.txt).
