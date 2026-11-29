@@ -102,6 +102,7 @@ def main():
             else:np.testing.assert_array_equal(arrays[key],saved[key])
         assert metadata==json.loads((ROOT/'data/cut-metadata.json').read_text(encoding='utf-8'))
         audit['cache_max_differences']=differences
+        (ROOT/'results').mkdir(exist_ok=True)
         (ROOT/'results/raw-feature-verification.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
         print('Raw-to-cache verification passed',audit,flush=True)
     else:

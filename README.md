@@ -21,3 +21,24 @@ The [experiment protocol](experiments/PROTOCOL.txt) covers boundary tests, mater
 ## Data sources
 
 Hannover turning data by Denkena and colleagues ([dataset](https://doi.org/10.25835/9xffqwnc), CC BY 3.0). Independent Inconel data by Harigovind, Nair and Sakthivel ([dataset](https://doi.org/10.17632/ybyhxv4czd.3), CC BY 4.0). See [data attribution](DATA_ATTRIBUTION.txt) for the transformations and original publications.
+
+## Checking the published results
+
+For Tables 3 and 4, run the four summary commands in [REPRODUCE.txt](nested/REPRODUCE.txt) using the supplied `replay/` directories as input. The summaries calculate the errors and paired bootstrap intervals from the saved outer-fold predictions. For a fresh model fit, follow the full training commands in the same file.
+
+| Manuscript result | Files |
+| --- | --- |
+| Table 5, speed and feed boundaries | [Boundary comparisons](experiments/ana-ve-kenar-sonuclar.csv) and [kinematic reference](experiments/fiziksel-temel-karsilastirmasi.csv) |
+| Table 6, material transfer | [Absolute MAE](experiments/malzeme-mutlak-MAE.csv) and [paired comparisons](experiments/eslestirilmis-karsilastirmalar.csv) |
+| Tables 7 and 8, controls and setting recovery | [Positive controls](experiments/pozitif-kontrol.csv) and [setting recovery](experiments/sensorlerden-ayar-tahmini.csv) |
+| Independent Inconel experiment | [Replication code](experiments/external_study/src/external_replication.py) and [paired comparisons](experiments/ikinci-veri-denetimi.csv) |
+
+In the additional-experiment environment, run these commands from `experiments/`:
+
+```sh
+python verify.py
+python verify_results.py
+python external_audit.py
+```
+
+The first check verifies the job records, group separation and selected independent model refits. The second reconstructs metrics and contrasts from predictions and checks the [compressed cut-level export](experiments/kesim-bazli-tahminler.csv.gz). To compare the Hannover feature cache with the original measurements, run `python source_extraction/prepare_data.py --raw /path/to/Database.h5 --verify-cache`. The source data and their licences are identified above.
